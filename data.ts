@@ -6,22 +6,36 @@ const baseExercises: Exercise[] = [
   {
     id: 'deep-breathing',
     title: 'Deep Breathing',
-    sanskritName: 'Basic',
+    sanskritName: 'Prana Kriya',
     description: 'The fundamental base. Full inhalation and steady exhalation to calm the nervous system.',
     difficulty: 'Beginner',
     defaultRounds: 10,
     ratio: '1:1',
     defaultPattern: 'waves', // Bridget Riley style flow
     phases: [
-      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 5, instruction: "Expand chest" },
-      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 5, instruction: "Relax abdomen" }
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 5, instruction: "Expand chest fully" },
+      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 5, instruction: "Release completely" }
     ]
   },
   {
-    id: 'exercise-3',
-    title: 'Alternate Balance',
-    sanskritName: 'Exercise Nº 3',
-    description: 'Balances brain hemispheres by alternating nostrils without retention.',
+    id: 'ujjayi',
+    title: 'Ocean Breath',
+    sanskritName: 'Ujjayi',
+    description: 'Constrict the throat slightly to create a soft ocean sound. Focus on the passage of air.',
+    difficulty: 'Beginner',
+    defaultRounds: 15,
+    ratio: '1:1',
+    defaultPattern: 'waves',
+    phases: [
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 6, instruction: "Inhale with sound" },
+      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 6, instruction: "Exhale with sound" }
+    ]
+  },
+  {
+    id: 'nadi-shodhana',
+    title: 'Channel Cleaning',
+    sanskritName: 'Nadi Shodhana',
+    description: 'Balances the solar and lunar energies. Alternate nostril breathing without retention.',
     difficulty: 'Beginner',
     defaultRounds: 12,
     defaultPattern: 'spiral', // Hypnotic spiral
@@ -34,44 +48,64 @@ const baseExercises: Exercise[] = [
   },
   {
     id: 'sukh-purvak',
-    title: 'Rhythm 1:4:2',
+    title: 'Easy Retention',
     sanskritName: 'Sukh Purvak',
-    description: 'Advanced technique with long retention. Inhale 1 count, hold 4, exhale 2.',
-    difficulty: 'Intermediate',
-    defaultRounds: 12,
+    description: 'The classic 1:4:2 ratio. Inhale 1 count, hold 4 counts, exhale 2 counts.',
+    difficulty: 'Advanced',
+    defaultRounds: 10,
     ratio: '1:4:2',
     defaultPattern: 'interference', // Complex Moiré
     phases: [
       { action: BreathAction.INHALE, nostril: Nostril.LEFT, duration: 4, instruction: "Inhale Left (4s)" },
-      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 16, instruction: "Hold (16s)" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 16, instruction: "Hold Breath (16s)" },
       { action: BreathAction.EXHALE, nostril: Nostril.RIGHT, duration: 8, instruction: "Exhale Right (8s)" },
       { action: BreathAction.INHALE, nostril: Nostril.RIGHT, duration: 4, instruction: "Inhale Right (4s)" },
-      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 16, instruction: "Hold (16s)" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 16, instruction: "Hold Breath (16s)" },
       { action: BreathAction.EXHALE, nostril: Nostril.LEFT, duration: 8, instruction: "Exhale Left (8s)" }
     ]
   },
   {
-    id: 'triangle',
-    title: 'Triangle Calm',
-    sanskritName: 'Triangular',
-    description: 'Equalizes inhalation, retention, and exhalation times to stabilize the mind.',
+    id: 'viloma',
+    title: 'Interrupted Breath',
+    sanskritName: 'Viloma I',
+    description: 'Interrupted inhalation. Inhale for 2s, pause for 2s, until full. Smooth exhalation.',
+    difficulty: 'Intermediate',
+    defaultRounds: 8,
+    ratio: 'Stepped',
+    defaultPattern: 'geometric',
+    phases: [
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 2, instruction: "Sip Air" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 2, instruction: "Pause" },
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 2, instruction: "Sip Air" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 2, instruction: "Pause" },
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 2, instruction: "Sip Air" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 2, instruction: "Pause" },
+      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 8, instruction: "Long Exhale" }
+    ]
+  },
+  {
+    id: 'sama-vritti',
+    title: 'Box Breathing',
+    sanskritName: 'Sama Vritti',
+    description: 'Square breathing. Equal duration for inhale, hold, exhale, and empty hold.',
     difficulty: 'Intermediate',
     defaultRounds: 10,
-    ratio: '1:1:1',
+    ratio: '1:1:1:1',
     defaultPattern: 'geometric', // Triangle Tunnel
     phases: [
-      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 6, instruction: "Inhale (6s)" },
-      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 6, instruction: "Hold (6s)" },
-      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 6, instruction: "Exhale (6s)" }
+      { action: BreathAction.INHALE, nostril: Nostril.BOTH, duration: 4, instruction: "Inhale (4s)" },
+      { action: BreathAction.HOLD_FULL, nostril: Nostril.NONE, duration: 4, instruction: "Hold Full (4s)" },
+      { action: BreathAction.EXHALE, nostril: Nostril.BOTH, duration: 4, instruction: "Exhale (4s)" },
+      { action: BreathAction.HOLD_EMPTY, nostril: Nostril.NONE, duration: 4, instruction: "Hold Empty (4s)" }
     ]
   },
   {
     id: 'kapalabhati',
-    title: 'Fire Energy',
+    title: 'Skull Shining',
     sanskritName: 'Kapalabhati',
-    description: 'Rapid, energizing breathing. Active exhalations to cleanse and awaken.',
+    description: 'Rapid, energizing breathing. Active exhalations to cleanse the frontal brain.',
     difficulty: 'Intermediate',
-    defaultRounds: 20, 
+    defaultRounds: 30, 
     ratio: 'Fast',
     defaultPattern: 'interference', // High energy Moiré
     phases: [
@@ -107,16 +141,14 @@ export const generateRoutine = (minutes: number): Exercise => {
     currentSeconds += count * roundDuration;
   };
 
-  // 1. Warmup (Deep Breathing - Waves)
-  addRounds('deep-breathing', totalSeconds * 0.2);
-
-  // 2. Activation (Kapalabhati - Interference)
-  if (minutes >= 10) {
-    addRounds('kapalabhati', totalSeconds * 0.15);
-  }
+  // 1. Warmup (Deep Breathing)
+  addRounds('deep-breathing', totalSeconds * 0.15);
+  
+  // 2. Preparation (Ujjayi)
+  addRounds('ujjayi', totalSeconds * 0.25);
 
   // 3. Main Body
-  const mainExercise = minutes >= 15 ? 'sukh-purvak' : 'exercise-3';
+  const mainExercise = minutes >= 15 ? 'sukh-purvak' : 'nadi-shodhana';
   const remainingTime = totalSeconds - currentSeconds - (totalSeconds * 0.1); 
   addRounds(mainExercise, remainingTime);
 
@@ -135,8 +167,8 @@ export const generateRoutine = (minutes: number): Exercise => {
   return {
     id: `routine-${minutes}`,
     title: `Guided Routine (${minutes} min)`,
-    sanskritName: 'Full Session',
-    description: 'Automatically generated sequence: Warmup, Activation, and Meditation.',
+    sanskritName: 'Integrated Practice',
+    description: 'Automatically generated sequence: Prana Kriya, Ujjayi, Main Practice, and Meditation.',
     difficulty: 'Intermediate',
     defaultRounds: 1,
     defaultPattern: 'waves', 

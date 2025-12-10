@@ -32,7 +32,6 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
     setTimeLeftInPhase(phases[0].duration);
     soundEngine.init();
     return () => {
-      // Safety cleanup, though handleExit normally handles it
       soundEngine.stopBinauralAndPads();
     };
   }, []);
@@ -63,7 +62,6 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
     if (isActive && isBinauralActive && !isMuted) {
       soundEngine.startBinauralAndPads();
     } else {
-      // NOTE: We do NOT stop pads if session is complete, they keep playing
       if (!isSessionComplete) {
         soundEngine.stopBinauralAndPads();
       }
@@ -74,13 +72,11 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
     const nextIndex = currentPhaseIndex + 1;
     if (nextIndex >= phases.length) {
       if (phases.length > 20 || roundsCompleted >= exercise.defaultRounds) {
-        // Session Complete logic
         setIsActive(false);
         setIsSessionComplete(true);
         if (!isMuted) {
             soundEngine.playCompletionSound();
         }
-        // Background music continues...
       } else {
         setRoundsCompleted(prev => prev + 1);
         setCurrentPhaseIndex(0);
@@ -121,6 +117,7 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
   };
 
   const progress = 1 - (timeLeftInPhase / currentPhase.duration);
+  const secondsDisplay = Math.ceil(timeLeftInPhase);
 
   return (
     <div className="relative flex flex-col h-[100dvh] w-full overflow-hidden bg-black text-white">
@@ -140,13 +137,13 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
                 <div className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center mb-6">
                     <Check size={32} strokeWidth={3} />
                 </div>
-                <h2 className="text-2xl font-serif text-white mb-2">Congratulations</h2>
-                <p className="text-zinc-400 text-sm mb-8">You have completed the routine.</p>
+                <h2 className="text-2xl font-serif text-white mb-2">Namaste</h2>
+                <p className="text-zinc-400 text-sm mb-8">Practice completed.</p>
                 <button 
                     onClick={handleExit}
                     className="px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-zinc-200 transition-colors w-full tracking-wide"
                 >
-                    Go Back
+                    Close
                 </button>
              </div>
         </div>
@@ -162,6 +159,10 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
         </button>
         
         <div className="flex items-center gap-2">
+            <div className="hidden md:flex flex-col items-end mr-4">
+                <span className="text-xs text-white/50 uppercase tracking-widest">{exercise.sanskritName}</span>
+                <span className="text-xs text-white font-serif">{exercise.title}</span>
+            </div>
           <button 
             onClick={() => setIsBinauralActive(!isBinauralActive)}
             className={`p-2 rounded-full border transition-all ${isBinauralActive ? 'bg-white text-black border-white' : 'bg-black/40 text-gray-500 border-zinc-800'}`}
@@ -177,36 +178,36 @@ const Session: React.FC<SessionProps> = ({ exercise, onExit }) => {
         </div>
       </div>
 
-      {/* UI LAYER - Information & Instruction (Top Half) */}
-      <div className={`relative z-20 flex-1 flex flex-col items-center w-full px-6 pt-4 pointer-events-none transition-opacity duration-500 ${isSessionComplete ? 'opacity-0' : 'opacity-100'}`}>
+      {/* CENTERED DISPLAY - The core focus */}
+      <div className={`relative z-20 flex-1 flex flex-col justify-center items-center w-full pointer-events-none transition-opacity duration-500 ${isSessionComplete ? 'opacity-0' : 'opacity-100'}`}>
         
-        {/* Header Badge */}
-        <div className="glass-panel px-5 py-2 rounded-full mb-8 backdrop-blur-md">
-            <h2 className="font-serif text-base md:text-lg text-white tracking-wide">{exercise.title}</h2>
-            <p className="text-[10px] text-gray-400 uppercase tracking-widest text-center mt-1">Cycle {roundsCompleted + 1}</p>
-        </div>
-
         {/* Dynamic Instruction */}
-        <div className="max-w-md text-center">
-            <p className="text-xl md:text-3xl font-serif text-white leading-tight drop-shadow-lg transition-all duration-500">
+        <div className="text-center mb-4">
+            <h2 className="text-2xl md:text-4xl font-serif text-white/90 drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">
                {currentPhase.instruction}
+            </h2>
+             <p className="text-sm md:text-base text-teal-400 font-medium tracking-widest uppercase mt-2 drop-shadow-md">
+                {currentPhase.nostril ? `Nostril: ${currentPhase.nostril}` : ''}
             </p>
         </div>
 
-      </div>
-
-      {/* UI LAYER - Bottom Half (Timer & Controls) */}
-      <div className={`relative z-20 flex-1 flex flex-col justify-end items-center pb-8 w-full pointer-events-none transition-opacity duration-500 ${isSessionComplete ? 'opacity-0' : 'opacity-100'}`}>
-         
-         {/* Timer */}
-         <div className="mb-8 md:mb-12">
-           <div className="font-mono text-5xl md:text-7xl text-white font-light tracking-tighter opacity-90">
-             {Math.ceil(timeLeftInPhase)}<span className="text-lg md:text-2xl text-zinc-500 ml-1">s</span>
-           </div>
+         {/* GIANT TIMER */}
+         <div className="relative flex items-center justify-center my-6">
+             {/* Text Timer */}
+            <div className="font-mono text-[8rem] md:text-[12rem] leading-none text-white font-light tracking-tighter tabular-nums drop-shadow-2xl">
+                {secondsDisplay}
+            </div>
+            {/* Cycle indicator */}
+            <div className="absolute -bottom-8 text-white/40 text-sm font-mono tracking-widest uppercase">
+                 Cycle {roundsCompleted + 1} / {exercise.defaultRounds}
+            </div>
          </div>
 
-         {/* Controls */}
-         <div className="pointer-events-auto pb-4">
+      </div>
+
+      {/* BOTTOM CONTROLS */}
+      <div className={`relative z-20 pb-12 pt-4 w-full flex justify-center pointer-events-none transition-opacity duration-500 ${isSessionComplete ? 'opacity-0' : 'opacity-100'}`}>
+         <div className="pointer-events-auto">
             <Controls 
                 isActive={isActive} 
                 onToggle={handleToggle} 
